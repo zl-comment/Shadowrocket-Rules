@@ -28,8 +28,8 @@
 |--------|------|----------|
 | 1 | 🧱 DNS 防泄露（HTTPDNS） | REJECT |
 | 2 | 📧 邮件服务（IMAP / POP3 / SMTP） | PROXY，可切换 DIRECT 或地区节点 |
-| 3 | 🔍 谷歌服务（含 Gemini / Antigravity） | PROXY（主线路），可手动切美国固定节点/日本/香港节点 |
-| 4 | 🤖 AI 服务（ChatGPT、Codex、Claude、苹果智能等） | PROXY（主线路），可手动切美国固定节点/日本节点 |
+| 3 | 🔍 谷歌服务（含 Gemini / Antigravity） | 🇺🇸 美国固定节点（可锁死自建专线），可切主线路/日本/香港 |
+| 4 | 🤖 AI 服务（ChatGPT、Codex、Claude、苹果智能等） | 🇺🇸 美国固定节点（可锁死自建专线），可切主线路/日本 |
 | 5 | 📹 油管视频（含 YouTube 翻译 API） | 节点选择 |
 | 6 | 🔒 哔哩哔哩 | DIRECT |
 | 7 | 🏠 私有网络 / 局域网 | DIRECT |
@@ -53,8 +53,8 @@
 |------|----------|----------|
 | 🧱 DNS 防泄露 | REJECT | 节点选择、DIRECT |
 | 📧 邮件服务 | PROXY | DIRECT、节点选择、日本节点、香港节点 |
-| 🔍 谷歌服务 | PROXY | 节点选择、🇺🇸 美国固定节点、🇺🇸 美国节点、🇯🇵 日本节点、🇭🇰 香港节点、DIRECT |
-| 🤖 AI 服务 | PROXY | 节点选择、🇺🇸 美国固定节点、🇺🇸 美国节点、🇯🇵 日本节点、DIRECT |
+| 🔍 谷歌服务 | 🇺🇸 美国固定节点 | PROXY、节点选择、🇺🇸 美国节点、🇯🇵 日本节点、🇭🇰 香港节点、DIRECT |
+| 🤖 AI 服务 | 🇺🇸 美国固定节点 | PROXY、节点选择、🇺🇸 美国节点、🇯🇵 日本节点、DIRECT |
 | 🍎 苹果推送 | 🚀 节点选择 | PROXY、DIRECT |
 | 🍏 苹果服务 | DIRECT | 节点选择、PROXY |
 | 🏦 汇丰香港 | DIRECT | 🇭🇰 香港节点、节点选择、PROXY |
@@ -76,8 +76,8 @@
 
 ## 本地改动（2026-12-15）
 
-- `🤖 AI 服务` 与 `🔍 谷歌服务`（含 Gemini / Antigravity）默认均改为 `PROXY`（跟随首页选中的主线路），同时保留 `🇺🇸 美国固定节点`、`🇺🇸 美国节点`、`🇯🇵 日本节点` 等手动切换项。
-- `🇺🇸 美国固定节点` 默认回退 `PROXY` 并支持正则匹配美国/自建专线节点，后续添加独立干净美国节点后可在该分组一键锁定。
+- `🤖 AI 服务` 与 `🔍 谷歌服务`（含 Gemini / Antigravity）默认均指向 `🇺🇸 美国固定节点`，锁定自建美国双 ISP 专线节点，同时保留 `PROXY`、`🇺🇸 美国节点`、`🇯🇵 日本节点` 等手动切换项。
+- `🇺🇸 美国固定节点` 支持正则自动匹配美国/自建专线节点，在策略组中点选一次即可永久锁定。
 - `update-url` 及全部本仓库 `RULE-SET` 规则集链接均已指向 `zl-comment/Shadowrocket-Rules`。
 - `Mail.list` 收录 Apple、Gmail、Outlook、Yahoo、Yandex 的邮件协议端点
 - `Apple.list` 基于 blackmatrix7 Apple 规则，并配套加载 `Apple_Domain.list`，补充 iCloud Photos / Apple CDN 直连域名
