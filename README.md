@@ -76,8 +76,8 @@
 
 ## 本地改动（2026-12-15）
 
-- `🤖 AI 服务` 与 `🔍 谷歌服务`（含 Gemini / Antigravity）默认均指向 `🇺🇸 美国固定节点`，锁定自建美国双 ISP 专线节点，同时保留 `PROXY`、`🇺🇸 美国节点`、`🇯🇵 日本节点` 等手动切换项。
-- `🇺🇸 美国固定节点` 支持正则自动匹配美国/自建专线节点，在策略组中点选一次即可永久锁定。
+- `🤖 AI 服务` 与 `🔍 谷歌服务`（含 Gemini / Antigravity）默认均指向 `🇺🇸 美国固定节点`，锁定自建美国177 专线，同时保留 `PROXY`、`🇺🇸 美国节点`、`🇯🇵 日本节点` 等手动切换项。
+- `🇺🇸 美国固定节点` 默认锁定自建美国177；如需切换其他美国/自建节点，修改组内 `policy-select-name` 即可。
 - `update-url` 及全部本仓库 `RULE-SET` 规则集链接均已指向 `zl-comment/Shadowrocket-Rules`。
 - `AI.list` 补齐 OpenAI/Claude 登录鉴权与风控灰度域名（`auth0.com`、`featuregates.org`、`statsigapi.net`、`arkoselabs.com`、`workos.com` 等）及 Grok/xAI、Cursor/Windsurf、Groq、Mistral、Poe、HuggingFace 等平台；`Google.list` 将 Antigravity、Gemini、AI Studio 升级为 `DOMAIN-SUFFIX` 全子域覆盖。
 - `Mail.list` 收录 Apple、Gmail、Outlook、Yahoo、Yandex 的邮件协议端点
